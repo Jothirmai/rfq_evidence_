@@ -1,0 +1,185 @@
+[
+  {
+    "file": "atlas.pdf",
+    "quote": "ATL-247",
+    "model": "qwen2.5-1.5b-q4",
+    "eligible": false,
+    "checks": [
+      {
+        "field": "drawing",
+        "proposal": {
+          "value": "MB-247 Rev B",
+          "line": 5
+        },
+        "source": "Drawing: MB-247 Rev B",
+        "confirmed": [
+          "MB-247",
+          "B"
+        ],
+        "status": "verified"
+      },
+      {
+        "field": "unit",
+        "proposal": {
+          "value": "per-part price",
+          "line": 2
+        },
+        "source": "CNC machining | Commercial quotation",
+        "confirmed": "436",
+        "status": "proposal does not match cited field/value"
+      },
+      {
+        "field": "setup",
+        "proposal": {
+          "value": "one-time tooling or fixture fee",
+          "line": 3
+        },
+        "source": "Quotation: ATL-247",
+        "confirmed": "2500",
+        "status": "proposal does not match cited field/value"
+      },
+      {
+        "field": "shipping",
+        "proposal": {
+          "value": "freight or carriage charge",
+          "line": 4
+        },
+        "source": "Supplier: Atlas CNC",
+        "confirmed": "1200",
+        "status": "proposal does not match cited field/value"
+      },
+      {
+        "field": "lead",
+        "proposal": {
+          "value": "supplier's promised lead time in days",
+          "line": 13
+        },
+        "source": "Dispatch: 8 days",
+        "confirmed": 8,
+        "status": "proposal does not match cited field/value"
+      }
+    ]
+  },
+  {
+    "file": "forge.pdf",
+    "quote": "FW-502",
+    "model": "qwen2.5-1.5b-q4",
+    "eligible": false,
+    "checks": [
+      {
+        "field": "drawing",
+        "proposal": {
+          "value": "MB-247 Revision C",
+          "line": 3
+        },
+        "source": "Quote ID: FW-502",
+        "confirmed": [
+          "MB-247",
+          "C"
+        ],
+        "status": "proposal does not match cited field/value"
+      },
+      {
+        "field": "unit",
+        "proposal": {
+          "value": "per-part price",
+          "line": 4
+        },
+        "source": "Vendor: ForgeWorks",
+        "confirmed": "485",
+        "status": "proposal does not match cited field/value"
+      },
+      {
+        "field": "setup",
+        "proposal": {
+          "value": "one-time tooling or fixture fee",
+          "line": 5
+        },
+        "source": "Drawing reference: MB-247 Revision C",
+        "confirmed": "2100",
+        "status": "proposal does not match cited field/value"
+      },
+      {
+        "field": "shipping",
+        "proposal": {
+          "value": "INR 1,600",
+          "line": 6
+        },
+        "source": "Material: 6061-T6",
+        "confirmed": "1600",
+        "status": "proposal does not match cited field/value"
+      },
+      {
+        "field": "lead",
+        "proposal": {
+          "value": "10 days",
+          "line": 7
+        },
+        "source": "Finish: Clear anodize",
+        "confirmed": 10,
+        "status": "proposal does not match cited field/value"
+      }
+    ]
+  },
+  {
+    "file": "vector.pdf",
+    "quote": "VP-101",
+    "model": "qwen2.5-1.5b-q4",
+    "eligible": false,
+    "checks": [
+      {
+        "field": "drawing",
+        "proposal": {
+          "value": "MB-247 Rev C",
+          "line": 3
+        },
+        "source": "Offer number: VP-101",
+        "confirmed": [
+          "MB-247",
+          "C"
+        ],
+        "status": "proposal does not match cited field/value"
+      },
+      {
+        "field": "unit",
+        "proposal": {
+          "value": "per-part price",
+          "line": 4
+        },
+        "source": "Supplier: Vector Precision",
+        "confirmed": "470",
+        "status": "proposal does not match cited field/value"
+      },
+      {
+        "field": "setup",
+        "proposal": {
+          "value": "one-time tooling or fixture fee",
+          "line": 5
+        },
+        "source": "Print: MB-247 Rev C",
+        "confirmed": "5100",
+        "status": "proposal does not match cited field/value"
+      },
+      {
+        "field": "shipping",
+        "proposal": {
+          "value": "freight or carriage charge",
+          "line": 6
+        },
+        "source": "Alloy: 6061-T6",
+        "confirmed": "1500",
+        "status": "proposal does not match cited field/value"
+      },
+      {
+        "field": "lead",
+        "proposal": {
+          "value": "9 days",
+          "line": 7
+        },
+        "source": "Finish: Clear anodize",
+        "confirmed": 9,
+        "status": "proposal does not match cited field/value"
+      }
+    ]
+  }
+]

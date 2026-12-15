@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RFQ Evidence Lab | Full-document review</title>
+<style>
+:root{font:16px/1.55 system-ui,sans-serif;color:#1c342b;background:#f3f5ef;--line:#d7ddd1;--green:#194b3b;--muted:#4e6c5f}*{box-sizing:border-box}body{margin:0}header{background:#132c23;color:white;padding:14px 20px}.top,main{max-width:1180px;margin:auto}.top{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.top a{color:#d6ebd1;margin-left:8px}main{padding:25px 20px 44px}a{color:var(--green)}h1,h2,p{margin:0}h1{font-size:clamp(2.1rem,6vw,3.75rem);letter-spacing:-.055em;line-height:1.05;margin:5px 0 12px}h2{font-size:1.22rem;letter-spacing:-.02em}.label{font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}.subtle{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:17px 0}.panel{min-width:0;background:#fff;border:1px solid var(--line);border-radius:9px;padding:13px 15px;overflow-wrap:anywhere}.panel strong.big{font-size:1.7rem;display:block;color:var(--green)}.grid{display:grid;grid-template-columns:minmax(225px,.75fr) minmax(0,2fr);gap:11px}.cases{display:grid;gap:6px;margin-top:6px}.cases button{font:inherit;text-align:left;padding:7px 8px;color:var(--green);background:white;border:1px solid var(--line);border-radius:5px;cursor:pointer}.cases button[aria-pressed=true]{background:#e1efdd;font-weight:700}.result,.rank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.result div,.rank div{padding:8px;border:1px solid var(--line);border-radius:5px}.result b,.rank b{display:block}.rank p{margin-top:5px}.rank a{font-size:.88rem}.source-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px}.spaced{margin-top:10px}.weak{background:#fff1db}.verified{background:#e2efdf}@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.panel{padding:10px}.stats{gap:5px}}@media(max-width:460px){.result,.rank{grid-template-columns:minmax(0,1fr)}}
+</style></head>
+<body><header><div class="top"><strong>RFQ Evidence Lab</strong><nav><a href="/live-review.html">Live review</a> <a href="/study.html">Timing exercise</a> <a href="/public-quotes.html">Public quote evidence</a> <a href="/demo/index.html">90-second walkthrough</a></nav></div></header>
+<main><div class="label">Complete RFQ bundles · Recorded model run</div><h1>From documents to a buyer decision</h1>
+<p class="subtle">Eight synthetic RFQs with multi-page supplier PDFs, drawing revisions and complete email replies. The verifier makes the award decision. Model citations help a buyer find the source.</p>
+<div id="stats" class="stats"></div><div class="grid">
+<section class="panel"><h2>Cases</h2><div id="cases" class="cases"></div></section>
+<section class="panel" aria-live="polite"><div class="label">Bundle decision</div><h2 id="title">Loading results…</h2>
+<div class="result" id="decision"></div><p class="subtle spaced" id="question"></p>
+<div id="rank" class="rank"></div><p id="expected" class="spaced subtle"></p>
+<div class="source-list" id="sources"></div></section></div>
+<p class="subtle spaced">Passage counts measure how many ranked passages a reviewer would inspect to reach the labeled source. No timed buyer study was conducted. <a href="/model-results/full-bundles.json">Inspect the recorded 1.5B evaluation</a> · <a href="/model-results/full-bundles-3b.json">Inspect the 3B comparison</a>.</p>
+</main><script>
+const $=id=>document.getElementById(id);
+function node(parent,tag,value){const el=document.createElement(tag);el.textContent=value;parent.append(el);return el;}
+function source(parent,row,file,label,page){
+ const a=node(parent,'a',label);a.href='/evaluation/bundles/'+encodeURIComponent(row.case)+'/'+encodeURIComponent(file)+(page&&file.endsWith('.pdf')?'#page='+page:'');a.target='_blank';a.rel='noopener';return a;
+}
+function detail(parent,title,value){const el=node(parent,'div','');node(el,'b',title);node(el,'p',value);return el;}
+function render(row,button){
+ for(const b of $('cases').children)b.setAttribute('aria-pressed',String(b===button));
+ $('title').textContent=row.title;
+ const review=row.baseline;
+ $('decision').replaceChildren();$('rank').replaceChildren();$('sources').replaceChildren();
+ detail($('decision'),'Verifier decision',review.winner||'Hold for buyer review').className=review.winner?'verified':'weak';
+ detail($('decision'),'Drawing release',review.comparison_drawing.revision+' → '+review.released_drawing.revision+' · '+review.released_drawing.bore);
+ if(review.changes.length) detail($('decision'),'Applied current reply',review.changes.map(x=>x.quote+' · '+x.field+': '+x.before+' → '+x.after).join(' · '));
+ if(review.issues.length) detail($('decision'),'Hold reason',review.issues.join(' · '));
+ $('question').textContent=row.baseline.question;
+ for(const [title,span,count] of [['Deterministic ranker',row.baseline_first,row.baseline_checks],
+                                   ['Model-first review',row.model_first,row.assisted_checks]]){
+  const d=detail($('rank'),title+' · '+count+' passage'+(count===1?'':'s'),span?span.text:'Model abstained. Deterministic ordering used.');
+  if(span) source(d,row,span.file,span.file+(span.kind.includes('email')?'':' · page '+span.page),span.page);
+ }
+ $('expected').textContent='Reference evidence · '+row.expected_evidence.text;
+ for(const file of review.inputs)source($('sources'),row,file.name,file.name);
+}
+async function init(){
+ try{
+  const response=await fetch('/model-results/full-bundles.json');
+  if(!response.ok) throw new Error('Recorded run unavailable.');
+  const {cases}=await response.json();
+  const baseline=cases.reduce((n,row)=>n+row.baseline_checks,0);
+  const assisted=cases.reduce((n,row)=>n+row.assisted_checks,0);
+  for(const [value,label] of [[cases.filter(c=>c.decision_matches).length+' / '+cases.length,'Correct bundle decisions'],[baseline+' → '+assisted,'Passages to labeled evidence'],[cases.filter(c=>c.assisted_checks<c.baseline_checks).length+' / '+cases.length,'Cases with less review']]){
+   const el=node($('stats'),'div','');el.className='panel';node(el,'strong',value).className='big';node(el,'span',label);
+  }
+  for(const row of cases){
+   const b=node($('cases'),'button',row.title);b.type='button';b.onclick=()=>render(row,b);
+  }
+  const selected=cases.findIndex(x=>x.case==='latest-reply');
+  render(cases[selected],$('cases').children[selected]);
+ }catch(error){$('title').textContent=error.message;}
+}
+init();
+</script></body></html>

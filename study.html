@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RFQ Evidence Lab | Timed review</title><style>
+:root{font:16px/1.55 system-ui,sans-serif;color:#17362c;background:#f0f4ed;--green:#1c503f;--border:#c5d4c8}*{box-sizing:border-box}body{margin:0}header{padding:15px 22px;background:#17362c;color:white}.top,main{margin:auto;max-width:1050px}.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.top a{color:#d5ebd0}main{padding:28px 18px}h1,h2,p{margin:0}h1{font-size:clamp(2rem,6vw,3rem);letter-spacing:-.05em}p{margin-top:8px}.panel{background:white;border:1px solid var(--border);padding:14px;border-radius:9px;margin-top:12px}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}button,input{font:inherit;border:1px solid var(--border);border-radius:6px;padding:7px 9px;background:white}button{cursor:pointer;color:var(--green)}button.primary{background:var(--green);color:white}button:disabled{opacity:.55}input[type=search]{width:100%}.reveal{display:block;width:100%;text-align:left;margin-top:4px}.list{max-height:42vh;overflow:auto;padding:4px}.muted{color:#487368}.selected{border:2px solid var(--green)}[hidden]{display:none!important}small{display:block}
+</style></head><body><header><div class="top"><strong>RFQ Evidence Lab</strong><a href="/live-review.html">Live buyer review</a></div></header>
+<main>
+<h1>Timed evidence review</h1>
+<section id="intro" class="panel"><h2>Timed review instructions</h2>
+<p>Find the single passage that answers each question. Ordering is assigned across two cohorts so the same person reviews each case once.</p>
+<p>Times and choices stay in this tab until you download the results. The model suggestions are prepared in advance. This measures review interaction, with inference latency tracked separately. Participants can skip any case and close the tab to withdraw before exporting.</p>
+<p><label><input id="buyer" type="checkbox"> I have reviewed CNC machining RFQs or supplier quotes as part of my work in the last 12 months.</label></p>
+<p><label><input id="consent" type="checkbox"> I agree to take part voluntarily and share my anonymous timing export with the study organizer.</label></p>
+<div class="row"><button class="primary" id="start" type="button">Start review</button></div></section>
+<section id="pause" class="panel" hidden><p id="progress"></p><div class="row"><button class="primary" type="button" id="next">Open next case</button></div></section>
+<section id="task" class="panel" hidden><h2 id="question"></h2>
+<label for="search">Find words in the passages</label><input id="search" type="search" autocomplete="off">
+<div id="choices" class="list" aria-label="Candidate sources"></div>
+<div id="selection" class="panel">Choose a passage to inspect it.</div>
+<div class="row"><button class="primary" id="accept" type="button" disabled>Submit selected evidence</button><button id="skip" type="button">Skip this case</button></div></section>
+<section id="out" class="panel" hidden><h2>Review complete</h2><p id="summary"></p><div class="row"><button class="primary" id="export" type="button">Download timing results</button></div></section>
+<p role="status" id="status" class="muted"></p>
+</main>
+<script type="module">
+import {allocation,evidenceOrder,score} from '/review_study.mjs';
+const $=id=>document.getElementById(id);
+let tasks=[],index=0,answers=[],cohort,session,timeOrigin,data;
+let started,visibleSince,visible,selected=null,opens,searches,order=[];
+const show=id=>{for(const section of ['intro','pause','task','out']) $(section).hidden=section!==id;};
+function visibleChange(){
+  if(started===undefined)return;
+  const now=performance.now();
+  if(visibleSince!==undefined){visible+=now-visibleSince;visibleSince=undefined;}
+  if(!document.hidden)visibleSince=now;
+}
+document.addEventListener('visibilitychange',visibleChange);
+function item(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;}
+function list(){
+  const term=$('search').value.toLowerCase().trim();
+  $('choices').replaceChildren();
+  for(const p of order.filter(p=>term===''||(p.file+' '+p.text).toLowerCase().includes(term))){
+    const b=item($('choices'),'button',p.file+' · '+p.kind+' · '+p.text);
+    b.type='button';b.className='reveal'+(selected?.tag===p.tag?' selected':'');
+    b.onclick=()=>{selected=p;opens++;$('selection').textContent=p.text;$('accept').disabled=false;
+                   for(const button of $('choices').children)button.classList.remove('selected');
+                   b.classList.add('selected');};
+  }
+  if(!$('choices').children.length)item($('choices'),'p','No passages match this search.');
+}
+function startTask(){
+  const task=tasks[index];order=evidenceOrder(task);selected=null;opens=0;searches=0;
+  $('question').textContent=task.question;$('search').value='';$('selection').textContent='Choose a passage to inspect it.';
+  $('accept').disabled=true;list();show('task');$('question').scrollIntoView({block:'nearest'});
+  started=performance.now();visible=0;visibleSince=document.hidden?undefined:started;
+}
+function advance(tag){
+  if(started===undefined)return;
+  const end=performance.now(),wall=end-started;
+  const elapsed=Math.min(wall,visible+(visibleSince===undefined?0:end-visibleSince));
+  answers.push(score(tasks[index],tag,elapsed,wall,opens,searches));
+  started=undefined;visibleSince=undefined;
+  index++;
+  if(index<tasks.length){
+    $('progress').textContent='Case '+index+' of '+tasks.length+' completed.';show('pause');
+  }else{
+    show('out');$('summary').textContent=answers.filter(row=>row.correct).length+
+      ' of '+answers.length+' matched the reference citation. The downloaded file includes the mode and timing per case.';
+  }
+}
+$('search').addEventListener('input',()=>{searches++;list();});
+$('start').onclick=async()=>{
+  $('start').disabled=true;
+  try{
+    const response=await fetch('/evaluation/review-study-data.json');
+    if(!response.ok)throw new Error('Study data is unavailable.');
+    data=await response.json();cohort=crypto.getRandomValues(new Uint8Array(1))[0]%2;
+    session=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+    timeOrigin=new Date().toISOString();
+    if(data.fixture_type==='permissioned'&&(!$('buyer').checked||!$('consent').checked)){
+      throw new Error('Confirm eligibility and consent before opening this pilot.');
+    }
+    tasks=allocation(data.cases,cohort);
+    startTask();
+  }catch(error){$('start').disabled=false;$('status').textContent=error.message;}
+};
+$('next').onclick=startTask;$('accept').onclick=()=>advance(selected.tag);$('skip').onclick=()=>advance(null);
+$('export').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([JSON.stringify({schema:1,session,cohort,started_at:timeOrigin,
+    study_version:data.version,fixture_type:data.fixture_type||'synthetic',dataset_id:data.dataset_id||null,
+    buyer_recent:$('buyer').checked,consent:$('consent').checked,model:data.model,evidence_state:'precomputed',source:'browser_timing',
+    rows:answers},null,2)],{type:'application/json'}));
+  const link=document.createElement('a');link.href=url;link.download='rfq-review-timing.json';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+</script></body></html>

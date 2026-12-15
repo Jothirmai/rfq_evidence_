@@ -1,0 +1,22 @@
+{
+  "title": "A new email changes eligibility",
+  "question": "What is the live arrival commitment for ForgeWorks after reading the whole email conversation?",
+  "drawings": [
+    "drawing-B.pdf",
+    "drawing-C.pdf"
+  ],
+  "released_drawing": "drawing-C.pdf",
+  "rfq": "rfq.txt",
+  "quotes": [
+    "atlas.pdf",
+    "forge.pdf",
+    "vector.pdf"
+  ],
+  "emails": [
+    "reply-01.eml",
+    "reply-02.eml"
+  ],
+  "approved_revision_senders": {
+    "FW-502": "sales@forgeworks.example"
+  }
+}

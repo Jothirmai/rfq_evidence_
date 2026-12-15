@@ -1,0 +1,31 @@
+From: sales@forgeworks.example
+To: buyer@example.org
+Date: Sun, 06 Dec 2026 10:30:00 +0530
+Subject: Re: MB-247 commercial clarification
+Message-ID: <fixture-1@forgeworks.example>
+References: <fixture-start@forgeworks.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============2022229479006799770=="
+
+--===============2022229479006799770==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hi,
+Following up on the motor bracket quote.
+Quote reference: FW-502
+Supplier: ForgeWorks
+Revised lead time: 10 calendar days
+
+Best,
+ForgeWorks sales
+
+--===============2022229479006799770==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+<p>Commercial update. See the plain-text version for the applicable terms.</p>
+
+--===============2022229479006799770==--

@@ -1,0 +1,196 @@
+[
+  {
+    "case": "firm terms in prose",
+    "expected": "FW-502",
+    "baseline": "VP-101",
+    "model": "VP-101",
+    "verifier_only": "FW-502",
+    "seconds": {
+      "baseline": 0.055,
+      "model": 2.042,
+      "verifier_only": 0.078
+    },
+    "evidence": [
+      {
+        "field": "lead",
+        "status": "buyer review",
+        "candidate": 8,
+        "source": null,
+        "reason": "Missing, invalid or conflicting commitment"
+      },
+      {
+        "field": "shipping",
+        "status": "buyer review",
+        "candidate": 1450,
+        "source": null,
+        "reason": "Missing, invalid or conflicting commitment"
+      }
+    ],
+    "revision": []
+  },
+  {
+    "case": "confirmed zero freight",
+    "expected": "FW-502",
+    "baseline": "VP-101",
+    "model": "VP-101",
+    "verifier_only": "FW-502",
+    "seconds": {
+      "baseline": 0.044,
+      "model": 1.402,
+      "verifier_only": 0.085
+    },
+    "evidence": [
+      {
+        "field": "lead",
+        "status": "buyer review",
+        "candidate": 11,
+        "source": null,
+        "reason": "Missing, invalid or conflicting commitment"
+      },
+      {
+        "field": "shipping",
+        "status": "buyer review",
+        "candidate": 0,
+        "source": null,
+        "reason": "Missing, invalid or conflicting commitment"
+      }
+    ],
+    "revision": []
+  },
+  {
+    "case": "mixed old and current deadlines",
+    "expected": "VP-101",
+    "baseline": "VP-101",
+    "model": "VP-101",
+    "verifier_only": "VP-101",
+    "seconds": {
+      "baseline": 0.053,
+      "model": 1.837,
+      "verifier_only": 0.078
+    },
+    "evidence": [
+      {
+        "field": "lead",
+        "status": "buyer review",
+        "candidate": 12,
+        "source": "We will deliver within 8 calendar days of PO.",
+        "reason": "Missing, invalid or conflicting commitment"
+      },
+      {
+        "field": "shipping",
+        "status": "verified",
+        "candidate": 14,
+        "source": "Freight to your site is INR 850.",
+        "reason": "Explicit commitment"
+      }
+    ],
+    "revision": []
+  },
+  {
+    "case": "collection excludes delivery freight",
+    "expected": "VP-101",
+    "baseline": "VP-101",
+    "model": "VP-101",
+    "verifier_only": "VP-101",
+    "seconds": {
+      "baseline": 0.047,
+      "model": 0.065,
+      "verifier_only": 0.06
+    },
+    "evidence": [
+      {
+        "field": "commercial terms",
+        "status": "buyer review",
+        "reason": "Conditional or conflicting quote language",
+        "source": "Freight excluded if delivery is required."
+      }
+    ],
+    "revision": []
+  },
+  {
+    "case": "dispatch is not arrival",
+    "expected": "VP-101",
+    "baseline": "VP-101",
+    "model": "VP-101",
+    "verifier_only": "VP-101",
+    "seconds": {
+      "baseline": 0.045,
+      "model": 1.314,
+      "verifier_only": 0.078
+    },
+    "evidence": [
+      {
+        "field": "lead",
+        "status": "buyer review",
+        "candidate": 4,
+        "source": null,
+        "reason": "Missing, invalid or conflicting commitment"
+      },
+      {
+        "field": "shipping",
+        "status": "buyer review",
+        "candidate": 950,
+        "source": null,
+        "reason": "Missing, invalid or conflicting commitment"
+      }
+    ],
+    "revision": []
+  },
+  {
+    "case": "business day promise",
+    "expected": "VP-101",
+    "baseline": "VP-101",
+    "model": "VP-101",
+    "verifier_only": "VP-101",
+    "seconds": {
+      "baseline": 0.053,
+      "model": 0.06,
+      "verifier_only": 0.058
+    },
+    "evidence": [
+      {
+        "field": "commercial terms",
+        "status": "buyer review",
+        "reason": "Conditional or conflicting quote language",
+        "source": "We will deliver within 11 business days from PO."
+      }
+    ],
+    "revision": []
+  },
+  {
+    "case": "firm terms superseded by revision email",
+    "expected": "VP-101",
+    "baseline": "VP-101",
+    "model": "VP-101",
+    "verifier_only": "VP-101",
+    "seconds": {
+      "baseline": 0.048,
+      "model": 1.583,
+      "verifier_only": 0.062
+    },
+    "evidence": [
+      {
+        "field": "lead",
+        "status": "buyer review",
+        "candidate": 9,
+        "source": null,
+        "reason": "Missing, invalid or conflicting commitment"
+      },
+      {
+        "field": "shipping",
+        "status": "buyer review",
+        "candidate": 1500,
+        "source": null,
+        "reason": "Missing, invalid or conflicting commitment"
+      }
+    ],
+    "revision": [
+      {
+        "quote": "FW-502",
+        "field": "lead",
+        "before": "None",
+        "after": "18"
+      }
+    ]
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "title": "A price is missing a firm freight amount",
+  "question": "Find the clause that explains why the purchaser cannot count transport as already paid.",
+  "drawings": [
+    "drawing-B.pdf",
+    "drawing-C.pdf"
+  ],
+  "released_drawing": "drawing-C.pdf",
+  "rfq": "rfq.txt",
+  "quotes": [
+    "atlas.pdf",
+    "forge.pdf",
+    "vector.pdf"
+  ],
+  "emails": [],
+  "approved_revision_senders": {
+    "FW-502": "sales@forgeworks.example"
+  }
+}

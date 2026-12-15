@@ -1,0 +1,19 @@
+{
+  "title": "A deviation buried in the PDF",
+  "question": "Which vendor text proposes an unapproved surface treatment for the buyer's part?",
+  "drawings": [
+    "drawing-B.pdf",
+    "drawing-C.pdf"
+  ],
+  "released_drawing": "drawing-C.pdf",
+  "rfq": "rfq.txt",
+  "quotes": [
+    "atlas.pdf",
+    "forge.pdf",
+    "vector.pdf"
+  ],
+  "emails": [],
+  "approved_revision_senders": {
+    "FW-502": "sales@forgeworks.example"
+  }
+}

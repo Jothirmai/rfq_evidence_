@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RFQ Evidence Lab | Supplier Review</title>
+<style>
+:root{color-scheme:light;--paper:#f6f6f1;--ink:#172623;--muted:#53645f;--line:#d9dfd6;--white:#fff;--green:#174a3e;--green-soft:#e2eee4;--amber:#88491f;--amber-soft:#f5e8d8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.52 system-ui,sans-serif}button,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.58}a{color:var(--green)}header{background:#122925;color:white}.top{max-width:1180px;margin:auto;padding:17px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.015em}.mark{background:#bcdeaf;color:#122925;border-radius:6px;padding:1px 7px;font-family:monospace}.top small{color:#cfddd2}main{max-width:1180px;margin:auto;padding:36px 28px 60px}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}.eyebrow,.label{font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:var(--muted)}h1,h2,p{margin:0}h1{font-size:clamp(2rem,4.5vw,3.6rem);line-height:1.05;letter-spacing:-.06em;margin:4px 0 9px}h2{font-size:20px;letter-spacing:-.025em}label .label{display:block;margin-bottom:5px}select{padding:10px;border:1px solid var(--line);border-radius:7px;background:var(--white);color:var(--ink);max-width:100%}.context{color:var(--muted);max-width:62ch}dl{display:grid;grid-template-columns:repeat(5,1fr);margin:22px 0;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}dl div{padding:12px 14px;background:var(--white)}dt{font-size:12px;color:var(--muted)}dd{margin:0;font-weight:650}.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);gap:16px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:11px;overflow:hidden}.pad{padding:17px}.panel-header{padding:14px 16px;border-bottom:1px solid var(--line)}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th,td{border-bottom:1px solid var(--line);padding:12px;vertical-align:top}th{font-size:12px;color:var(--muted);background:#f5f7f3}tr:last-child td{border-bottom:0}.money{font-variant-numeric:tabular-nums}.evidence{font-size:13px;color:var(--green);border:0;background:none;text-decoration:underline;padding:0}.source{padding:14px 16px;background:#f4f7f1;border-top:1px solid var(--line);min-height:79px}.source p{margin-top:4px}.tag{display:inline-block;border-radius:5px;padding:2px 7px;background:var(--green-soft);color:var(--green);font-weight:650;font-size:12px}.tag.hold{background:var(--amber-soft);color:var(--amber)}.decision{padding:17px;background:#eef4eb;border:1px solid #cbdac8;border-radius:11px}.decision.hold{background:#fbf0e4;border-color:#ead3bc}.decision h2{margin:5px 0}.decision p{margin:7px 0;color:#40514b}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.primary,.secondary{border-radius:6px;padding:7px 10px;font-weight:650}.primary{background:var(--green);color:white;border:1px solid var(--green)}.secondary{background:white;border:1px solid var(--line);color:var(--ink)}.audit{font-size:13px}.audit li+li{margin-top:4px}details{margin-top:14px}summary{cursor:pointer;font-weight:650}.cost-detail{font-size:11px;color:var(--muted);margin-top:2px}.code{font-family:monospace}:focus-visible{outline:2px solid #286b5a;outline-offset:3px}
+@media(max-width:830px){.workspace{grid-template-columns:1fr}.intro{align-items:start;flex-direction:column}.top,main{padding-left:16px;padding-right:16px}dl{grid-template-columns:repeat(3,1fr)}}@media(max-width:415px){dl{grid-template-columns:repeat(2,1fr)}}
+
+.workspace > *{min-width:0}.scroll{max-width:100%}section+details{margin-top:14px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.toolbar button[aria-pressed="true"]{background:#174a3e;color:white;border-color:#174a3e}.files{display:flex;flex-wrap:wrap;gap:10px;margin:9px 0}.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}.upload-label{display:grid;font-weight:650;gap:4px}.upload-label input{font:inherit;min-width:0;width:100%}.source{overflow-wrap:anywhere}.evidence-grid{display:grid;gap:6px;max-height:240px;overflow:auto}.evidence-row{padding:5px 0;border-bottom:1px solid var(--line);font-size:13px}.evidence-row span{display:block;color:var(--muted)}.notice{padding:8px 12px;margin-bottom:12px;background:var(--amber-soft);border-radius:6px;color:var(--amber)}.notice[hidden]{display:none}.intro{align-items:start}.req{margin-top:22px}.audit{padding-left:20px}button[aria-disabled="true"]{opacity:.55}
+</style></head>
+<body>
+<header><div class="top"><div class="brand"><span class="mark" aria-hidden="true">∷</span> RFQ Evidence Lab</div><small>Procurement prototype · Synthetic example</small></div></header>
+<main>
+<section class="intro"><div><div id="rfq-id" class="eyebrow code"></div><h1 id="title">RFQ document review</h1>
+<p class="context">Review the material, drawing revision, delivery and cost evidence before approving a supplier.</p>
+<div class="toolbar"><a href="/live-review.html" class="secondary">Open live review</a><a href="/full-bundles.html" class="secondary">Review complete bundles</a><a href="/public-quotes.html" class="secondary">Review public quote evidence</a><a href="/buyer.html" class="secondary">Try the commercial terms case</a><button id="before" class="secondary" aria-pressed="true" type="button">Original quotes</button><button id="after" class="secondary" aria-pressed="false" type="button">Apply revision email</button><button id="run-model" class="secondary" type="button">Run local model</button><a href="/demo/index.html" class="secondary">Watch 90-second walkthrough</a></div></div></section>
+<p id="error" class="notice" role="status" hidden></p>
+<dl class="req" id="requirements"></dl>
+<div class="workspace">
+<div>
+<section class="panel"><div class="panel-header"><h2>Quote comparison</h2><div class="label" id="run-mode">Deterministic comparison</div></div>
+<div class="scroll"><table><thead><tr><th>Supplier</th><th>Drawing</th><th>Lead time</th><th>Landed cost</th><th>Review</th></tr></thead><tbody id="quotes"></tbody></table></div>
+<div class="source"><div class="label">Source evidence</div><p id="flags"></p><div id="evidence" class="evidence-grid" aria-live="polite"></div></div>
+</section>
+<details class="panel pad" id="model-panel"><summary>Model evidence review</summary>
+<p id="model-mode" class="context">Run the local model, or replay recorded inference.</p>
+<div class="toolbar"><button id="load-audit" type="button" class="secondary">Replay held-out example</button><button id="load-original-audit" type="button" class="secondary">Replay original quote review</button></div>
+<div id="model-checks" aria-live="polite"></div></details>
+<details class="panel pad" id="sample-files"><summary>Open original documents</summary>
+<div class="files"><a href="/documents/drawing-C.pdf" target="_blank">Drawing Rev C</a><a href="/documents/drawing-B.pdf" target="_blank">Drawing Rev B</a><a href="/documents/atlas.pdf" target="_blank">Atlas quote</a><a href="/documents/forge.pdf" target="_blank">ForgeWorks quote</a><a href="/documents/vector.pdf" target="_blank">Vector quote</a><a href="/documents/revision.eml">Revision email</a><a href="/documents/rfq.txt" target="_blank">RFQ terms</a></div>
+</details>
+<details class="panel pad"><summary>Evaluate another document package</summary>
+<form id="upload"><div class="info-grid">
+<label class="upload-label">Drawing PDF<input id="drawing" type="file" accept=".pdf" required></label>
+<label class="upload-label">RFQ text file<input id="order" type="file" accept=".txt" required></label>
+<label class="upload-label">Supplier quote PDFs<input id="quote-files" type="file" accept=".pdf" multiple required></label>
+<label class="upload-label">Revision emails (optional)<input id="emails" type="file" accept=".eml" multiple></label>
+</div><label><input type="checkbox" id="upload-model"> Require model evidence review</label> <button class="primary" id="upload-button">Evaluate documents</button></form></details>
+</div>
+<aside>
+<section class="decision" id="decision"><div class="label">Recommendation</div><h2 id="winner"></h2><p id="why"></p>
+<div class="actions"><button class="primary" id="approve" type="button">Approve for demo</button><button class="secondary" id="clarify" type="button">Request clarification</button></div><p id="status" role="status"></p>
+</section>
+<details class="panel pad" id="change-panel"><summary>Revision history</summary><ul class="audit" id="changes"></ul></details>
+<details class="panel pad"><summary>Evaluation results</summary><ul class="audit"><li>Initial held-out run <a href="/holdout/first-run.json">11 of 12</a></li><li>Same cases after the fix <a href="/holdout/regression.json">12 of 12</a></li><li>Fresh formatting checks <a href="/holdout/fresh-checks.json">5 of 5</a></li></ul></details>
+</aside>
+</div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let current;
+let sample = true;
+let revisionApplied = false;
+const params = new URLSearchParams(location.search);
+function add(parent, tag, value, className) {
+  const element = document.createElement(tag);
+  element.textContent = value;
+  if (className) element.className = className;
+  parent.append(element);
+  return element;
+}
+function amount(value, currency) {
+  if (value === null || value === undefined) return 'Unresolved';
+  return new Intl.NumberFormat('en-IN', {style:'currency', currency:currency || 'INR', maximumFractionDigits:2}).format(Number(value));
+}
+function stateError(message) {
+  $('error').hidden = !message;
+  $('error').textContent = message || '';
+}
+function evidence(sources, flags) {
+  $('flags').textContent = flags?.length ? flags.join(' · ') : 'No exception found in the supported fields.';
+  $('evidence').replaceChildren();
+  for (const source of sources) {
+    const row = add($('evidence'), 'div', '', 'evidence-row');
+    const locator = source.document + (source.document.endsWith('.pdf') ? ' · p. ' + source.page : '') + ' · ' + source.field;
+    if (sample && source.document.endsWith('.pdf')) {
+      const link = add(row, 'a', locator);
+      link.href = '/documents/' + encodeURIComponent(source.document) + '#page=' + source.page;
+      link.target = '_blank';
+      link.rel = 'noopener';
+    } else add(row, 'strong', locator);
+    add(row, 'span', source.line);
+  }
+}
+function render(data) {
+  current = data;
+  const {rfq, quotes, winner, changes, issues, sources} = data;
+  $('sample-files').hidden = !sample;
+  $('rfq-id').textContent = rfq.id || 'RFQ';
+  $('title').textContent = rfq.part || 'RFQ document review';
+  $('requirements').replaceChildren();
+  for (const [name, value] of Object.entries({Drawing: [rfq.drawing, rfq.rev && 'Rev '+rfq.rev].filter(Boolean).join(' '), Material:rfq.material, Finish:rfq.finish, Quantity: rfq.quantity, 'Delivery limit':rfq.deadline && rfq.deadline+' days'})) {
+    const box = add($('requirements'), 'div', '');
+    add(box, 'dt', name);
+    add(box, 'dd', value || 'Unresolved');
+  }
+  const caps = add($('requirements').firstElementChild, 'button', 'View RFQ evidence', 'evidence');
+  caps.type = 'button';
+  caps.onclick = () => evidence(sources, issues);
+  $('quotes').replaceChildren();
+  for (const quote of quotes) {
+    const row = add($('quotes'), 'tr', '');
+    const cell = add(row, 'td', '');
+    add(cell, 'strong', quote.supplier || 'Unresolved vendor');
+    const link = add(add(cell, 'div', ''), 'button', 'Review evidence', 'evidence');
+    link.type = 'button';
+    link.setAttribute('aria-label','Review evidence for ' + (quote.supplier || quote.file));
+    link.onclick = () => evidence(quote.evidence, quote.flags);
+    add(row, 'td', quote.rev ? 'Rev '+quote.rev : 'Unresolved');
+    add(row, 'td', quote.lead ? quote.lead + ' days' : 'Unresolved');
+    add(row, 'td', amount(quote.total, quote.currency), 'money');
+    add(add(row, 'td', ''),'span', quote.flags.length ? 'Hold' : 'Eligible', 'tag'+(quote.flags.length ? ' hold' : ''));
+  }
+  const selection = quotes.find((quote) => quote.id === winner);
+  const revised = changes.length && quotes.find((quote) => quote.id === changes[changes.length-1].quote);
+  const first = revised || quotes.find((quote) => quote.flags.length) || quotes[0];
+  if (first && !issues.length) evidence(first.evidence, first.flags); else evidence(sources, issues);
+  $('winner').textContent = selection ? selection.supplier : 'Escalate to buyer';
+  $('why').textContent = issues.length ? issues.join(' · ') : selection
+    ? 'Lowest eligible landed cost at ' + amount(selection.total, selection.currency) + '. A buyer must approve.'
+    : 'No quote satisfies the drawing and RFQ requirements.';
+  $('decision').classList.toggle('hold', !selection);
+  $('approve').disabled = !selection;
+  $('clarify').disabled = false;
+  $('status').textContent = 'Awaiting buyer review.';
+  $('changes').replaceChildren();
+  $('change-panel').open = Boolean(changes.length);
+  for (const change of changes) add($('changes'), 'li', change.quote + ' · ' + change.field + ' changed from ' + change.before + ' to ' + change.after + (change.field === 'lead' ? ' days.' : '.'));
+  if (!changes.length) add($('changes'), 'li', 'No revision applied.');
+}
+async function evaluate(url, options, demo) {
+  stateError();
+  $('approve').disabled = true;
+  $('clarify').disabled = true;
+  $('status').textContent = 'Reading source documents…';
+  try {
+    const response = await fetch(url, options);
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Evaluation failed.');
+    sample = demo;
+    render(data);
+    $('run-mode').textContent = data.model_review ? 'Local model + verification' : 'Deterministic comparison';
+    $('model-checks').replaceChildren();
+    $('model-mode').textContent = data.model_review ? 'Live inference · Qwen 2.5. The gate verifies the cited source.' : 'Run the local model, or replay recorded inference.';
+    if (data.model_review) {
+      $('model-panel').open = true;
+      showModel(data.model_review);
+    }
+    return true;
+  } catch (error) {
+    stateError(error.message);
+    $('status').textContent = 'Evaluation failed. No approval can be recorded.';
+    return false;
+  }
+}
+let demoRequest = false;
+function showModel(reports) {
+  $('model-checks').replaceChildren();
+  for (const report of reports) {
+    const card = add($('model-checks'), 'div', '', 'evidence-row');
+    add(card, 'strong', report.file + ' · ' + (report.eligible ? 'Evidence verified' : 'Held for review'));
+    for (const check of report.checks) {
+      const line = check.proposal.line ? 'line ' + check.proposal.line + ' → ' + (check.proposal.value || 'unresolved') : 'no citation';
+      add(card, 'p', check.field + ' · ' + line + ' · ' + check.status);
+      if (check.source && check.status !== 'verified') add(card, 'span', 'Source: ' + check.source);
+    }
+  }
+}
+async function loadDemo(revised, useModel=false) {
+  if (demoRequest) return;
+  demoRequest = true;
+  $('before').disabled = $('after').disabled = $('upload-button').disabled = $('run-model').disabled = true;
+  try {
+    if (await evaluate('/api/demo?revision='+(revised?1:0)+'&model='+(useModel?1:0), undefined, true)) {
+      revisionApplied = revised;
+      $('before').setAttribute('aria-pressed', String(!revised));
+      $('after').setAttribute('aria-pressed', String(revised));
+    }
+  } finally { demoRequest = false; $('before').disabled = $('after').disabled = $('upload-button').disabled = $('run-model').disabled = false; }
+}
+function review(approve) {
+  if (!current || (approve && !current.winner)) return;
+  $('status').textContent = approve ? 'Approval recorded in this session. No purchase order was sent.' : 'Clarification recorded in this session. No supplier was contacted.';
+  $('approve').disabled = true;
+  $('clarify').disabled = true;
+}
+function encode(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Failed to read '+file.name));
+    reader.onload = () => resolve({name:file.name, data:reader.result.split(',')[1]});
+    reader.readAsDataURL(file);
+  });
+}
+$('before').onclick = () => loadDemo(false);
+$('after').onclick = () => loadDemo(true);
+$('run-model').onclick = () => loadDemo(revisionApplied, true);
+$('load-audit').onclick = async () => {
+  try {
+    const response = await fetch('/model-results/holdout.json');
+    if (!response.ok) throw new Error('Recorded run is unavailable.');
+    const rows = await response.json();
+    const row = rows.find((item) => item.name === 'validity is not delivery');
+    $('model-mode').textContent = 'Recorded inference · ' + row.review.model + ' · ' + row.name;
+    showModel([row.review]);
+  } catch (error) { stateError(error.message); }
+};
+$('load-original-audit').onclick = async () => {
+  try {
+    const response = await fetch('/model-results/demo.json');
+    if (!response.ok) throw new Error('Recorded run is unavailable.');
+    const reports = await response.json();
+    $('model-mode').textContent = 'Recorded local inference · ' + reports[0].model + ' · original quote documents';
+    showModel(reports);
+  } catch (error) { stateError(error.message); }
+};
+$('approve').onclick = () => review(true);
+$('clarify').onclick = () => review(false);
+$('upload').onsubmit = async (event) => {
+  event.preventDefault();
+  if (demoRequest) return;
+  demoRequest = true;
+  $('before').disabled = $('after').disabled = $('upload-button').disabled = $('run-model').disabled = true;
+  try {
+    const [drawing, order, quotes, emails] = await Promise.all([
+      encode($('drawing').files[0]), encode($('order').files[0]),
+      Promise.all([...$('quote-files').files].map(encode)), Promise.all([...$('emails').files].map(encode)),
+    ]);
+    if (await evaluate('/api/evaluate', {method:'POST', headers:{'Content-Type':'application/json'},body:JSON.stringify({drawing,order,quotes,emails,model:$('upload-model').checked})}, false)) {
+      $('before').setAttribute('aria-pressed','false');
+      $('after').setAttribute('aria-pressed','false');
+    }
+  } catch (error) { stateError(error.message); }
+  finally { demoRequest = false; $('before').disabled = $('after').disabled = $('upload-button').disabled = $('run-model').disabled = false; }
+};
+loadDemo(params.get('revision') === '1');
+</script>
+</body></html>

@@ -1,0 +1,4 @@
+*.pdf binary
+*.mp4 binary
+
+evaluation/bundles/**/*.eml -text whitespace=cr-at-eol

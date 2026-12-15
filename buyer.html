@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RFQ Evidence Lab | Buyer review</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#1c2f29;background:#f5f6f1;--green:#17483a;--line:#d4ded5}*{box-sizing:border-box}body{margin:0}a{color:var(--green)}header{background:#142a23;color:white;padding:16px 22px}.top,main{max-width:1120px;margin:auto}.top{display:flex;justify-content:space-between;gap:18px}.top a{color:#cbe3ca}main{padding:30px 22px}.kicker{color:#4c675c;font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}h1,h2,p{margin:0}h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.08;letter-spacing:-.055em;margin:7px 0 12px}h2{font-size:1.2rem}.brief{max-width:65ch;color:#40564c}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}button{font:inherit;border:1px solid var(--line);background:white;color:var(--green);border-radius:7px;padding:8px 12px;cursor:pointer}button:disabled{opacity:.6}button[aria-pressed=true]{background:var(--green);color:white}.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}.panel{min-width:0;overflow-wrap:anywhere;background:white;border:1px solid var(--line);border-radius:11px;padding:15px}.scroller{overflow:auto}.decision{background:#e5eee1}.summary{min-height:42px}.table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:#4e635b}tbody th{color:#1c2f29}.trace{list-style:none;padding:0;margin:10px 0 0}.trace li{border-top:1px solid var(--line);padding:8px 0}.trace blockquote{margin:4px 0;color:#365c49}.docs{margin-top:14px}.docs a{margin-right:12px}.quiet{color:#4b6358}.error{color:#8d3621}.spaced{margin-top:10px}details{margin-top:14px}summary{cursor:pointer;font-weight:650} @media(max-width:730px){.grid{grid-template-columns:minmax(0,1fr)}.top{flex-wrap:wrap}}
+</style></head><body>
+<header><div class="top"><strong>RFQ Evidence Lab</strong><nav><a href="/full-bundles.html">Complete bundles</a> · <a href="/public-quotes.html">Public quote evidence</a> · <a href="/">Document demo</a></nav></div></header>
+<main><div class="kicker">Buyer review · RFQ-0247 · Synthetic supplier documents</div>
+<h1>Can we clear the cheaper quote?</h1>
+<p class="brief">ForgeWorks put its delivery and freight commitments in prose. The buyer needs 120 parts at Rev C within 12 days. Compare the strict parser, a local model with evidence checks, and the same verifier with the model removed.</p>
+<div class="actions"><button id="verifier" aria-pressed="true">Verified review</button><button id="baseline" aria-pressed="false">Strict parser</button><button id="model" aria-pressed="false">Local model experiment</button><button id="revision" aria-pressed="false">Apply revision email</button></div>
+<p id="status" class="summary" role="status"></p>
+<div class="grid"><section class="panel"><h2>Quote comparison</h2><div class="scroller"><table class="table"><thead><tr><th>Supplier</th><th>Delivery</th><th>Landed cost</th><th>Decision reason</th></tr></thead><tbody id="table"></tbody></table></div></section>
+<section class="panel decision"><div class="kicker">Buyer recommendation</div><h2 id="winner">Loading…</h2><p class="spaced" id="reason"></p><p class="spaced quiet" id="changes"></p><button id="export" class="spaced" disabled>Download decision evidence</button></section></div>
+<section class="panel docs"><h2>Commercial evidence</h2><p class="quiet">A proposal is accepted only when its source establishes the term unambiguously.</p><ul class="trace" id="trace"></ul>
+<a href="/documents/forge-commercial.pdf" target="_blank" rel="noopener">Open the supplier PDF</a><a href="/documents/revision.eml">Read the revision email</a></section>
+<details class="panel"><summary>What the ablation tells us</summary><p>The verifier can read all supported candidate lines without a model. This control checks whether the model improves the decision. Measured results are for synthetic documents.</p><a href="/model-results/buyer-case.json">See the seven-case evaluation</a></details>
+</main><script>
+const $=id=>document.getElementById(id);
+const buttons=['baseline','model','verifier','revision'];
+let mode='verifier', revised=false, last=null;
+function add(parent,tag,text){
+  const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;
+}
+function money(value){return value==null?'Unresolved':new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(Number(value));}
+function render(report){
+  const quotes=$('table'); quotes.replaceChildren();
+  for(const q of report.quotes){
+    const tr=add(quotes,'tr','');
+    add(tr,'th',q.supplier);add(tr,'td',q.lead==null?'Unresolved':q.lead+' days');
+    add(tr,'td',money(q.total));add(tr,'td',q.flags.length?q.flags.join(' · '):'Eligible');
+  }
+  const winner=report.quotes.find(q=>q.id===report.winner);
+  $('winner').textContent=winner?winner.supplier:'Hold the RFQ';
+  $('reason').textContent=winner?money(winner.total)+' · Lowest quote that meets the requirements.':report.issues.join(' · ')||'No quote meets the requirements.';
+  $('changes').textContent=report.changes.map(change=>change.quote+' · '+change.field+' moved from '+change.before+' to '+change.after).join(' · ');
+  const trace=$('trace');trace.replaceChildren();
+  const target=report.quotes.find(q=>q.id==='FW-502');
+  for(const entry of target?.recovery||[]){
+    const item=add(trace,'li','');add(item,'strong',entry.field+' · '+entry.status);
+    if(entry.source) add(item,'blockquote',entry.source);
+    add(item,'span',entry.reason);
+  }
+  if(!trace.children.length) add(trace,'li','The strict parser found no labeled freight or delivery fields in this quote.');
+}
+async function load(nextMode,nextRevision){
+  for(const id of buttons) $(id).disabled=true;
+  $('export').disabled=true; last=null;
+  $('status').className='summary';
+  $('status').textContent=nextMode==='model'?'Running local inference and checking source lines…':'Checking source documents…';
+  try{
+    const params=new URLSearchParams({mode:nextMode,revision:nextRevision?'1':'0'});
+    const response=await fetch('/api/buyer-case?'+params);
+    const report=await response.json();
+    if(!response.ok) throw new Error(report.error);
+    mode=nextMode;revised=nextRevision;
+    for(const id of buttons) $(id).setAttribute('aria-pressed',String(id==='revision'?revised:id===mode));
+    render(report);last={mode,revised,report};$('export').disabled=false;
+    $('status').textContent=mode==='model'?'Local Qwen selected source lines. The verifier made the decision.':mode==='verifier'?'The same verifier checked candidate lines without model inference.':'The strict parser uses labeled fields only.';
+  }catch(error){
+    $('winner').textContent='No current recommendation';$('reason').textContent='';
+    $('table').replaceChildren();$('trace').replaceChildren();$('changes').textContent='';
+    $('status').className='summary error';$('status').textContent=error.message;
+  }finally{for(const id of buttons) $(id).disabled=false;}
+}
+for(const id of buttons.slice(0,3)) $(id).onclick=()=>load(id,revised);
+$('revision').onclick=()=>load(mode,!revised);
+$('export').onclick=()=>{
+  if(!last) return;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(last,null,2)],{type:'application/json'}));
+  const link=document.createElement('a');link.href=url;link.download='RFQ-0247-evidence.json';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),500);
+};
+load(mode,revised);
+</script></body></html>

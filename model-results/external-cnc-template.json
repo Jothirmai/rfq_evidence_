@@ -1,0 +1,29 @@
+{
+  "source": "https://untax.io/api/v1/documents/precision-cnc-machining-manufacturing-rfq-quote-first-article-inspection/sample.pdf",
+  "source_kind": "Independently published fillable template sample",
+  "file_sha256": "8ff5d0b77ad17afcd81b6fb58f09edd011bd98196e83cc1ba0f025db7c331fd8",
+  "pages": 1,
+  "lines": 59,
+  "part": "PN-4409-B",
+  "verified_part_revision": "D",
+  "revision_page": 1,
+  "extended_cost_usd": {
+    "setup": "1600.00",
+    "machining": "12050.00",
+    "finish": "1200.00",
+    "quality": "0.00"
+  },
+  "reconciled_total_usd": "14850.00",
+  "quantity": 250,
+  "effective_unit_usd": "59.40",
+  "computer_seconds": 0.051,
+  "purchasing_decision": "Review only \u00b7 sample document",
+  "model": {
+    "candidate_count": 11,
+    "citation": "E018",
+    "supports_part_revision": true,
+    "selected_excerpt": "PN-4409-B (REV D \u00b7                     7075-T651 Al \u00b7 Type",
+    "selected_page": 1,
+    "computer_seconds": 1.908
+  }
+}

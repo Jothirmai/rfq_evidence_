@@ -1,0 +1,148 @@
+[
+  {
+    "name": "alternate vendor layout",
+    "pass": true,
+    "checks": {
+      "recommendation": true,
+      "landed cost": true
+    },
+    "expected": "HX-336",
+    "actual": "HX-336",
+    "expected_cost": "352500",
+    "actual_cost": "352500"
+  },
+  {
+    "name": "Indian-grouped quote",
+    "pass": true,
+    "checks": {
+      "recommendation": true,
+      "landed cost": true
+    },
+    "expected": "KY-912",
+    "actual": "KY-912",
+    "expected_cost": "28896250",
+    "actual_cost": "28896250"
+  },
+  {
+    "name": "currency contradicts declared currency",
+    "pass": true,
+    "checks": {
+      "recommendation": true,
+      "landed cost": true
+    },
+    "expected": "KY-912",
+    "actual": "KY-912",
+    "expected_cost": null,
+    "actual_cost": null
+  },
+  {
+    "name": "cheapest quote has missing certificate",
+    "pass": true,
+    "checks": {
+      "recommendation": true,
+      "landed cost": true
+    },
+    "expected": "KY-912",
+    "actual": "KY-912",
+    "expected_cost": "352500",
+    "actual_cost": "352500"
+  },
+  {
+    "name": "contradictory revision on one quote",
+    "pass": true,
+    "checks": {
+      "recommendation": true,
+      "landed cost": true
+    },
+    "expected": "KY-912",
+    "actual": "KY-912",
+    "expected_cost": "352500",
+    "actual_cost": "352500"
+  },
+  {
+    "name": "trusted revision moves lead beyond limit",
+    "pass": true,
+    "checks": {
+      "recommendation": true,
+      "landed cost": true,
+      "applied lead time": true
+    },
+    "expected": "KY-912",
+    "actual": "KY-912",
+    "expected_cost": "352500",
+    "actual_cost": "352500"
+  },
+  {
+    "name": "sender mismatch puts order on hold",
+    "pass": true,
+    "checks": {
+      "recommendation": true,
+      "landed cost": true
+    },
+    "expected": null,
+    "actual": null,
+    "expected_cost": "352500",
+    "actual_cost": "352500"
+  },
+  {
+    "name": "conflicting simultaneous revisions",
+    "pass": true,
+    "checks": {
+      "recommendation": true,
+      "landed cost": true
+    },
+    "expected": null,
+    "actual": null,
+    "expected_cost": "352500",
+    "actual_cost": "352500"
+  },
+  {
+    "name": "newest revision wins despite ingestion order",
+    "pass": true,
+    "checks": {
+      "recommendation": true,
+      "landed cost": true,
+      "applied lead time": true
+    },
+    "expected": "KY-912",
+    "actual": "KY-912",
+    "expected_cost": "352500",
+    "actual_cost": "352500"
+  },
+  {
+    "name": "drawing requirements incomplete",
+    "pass": true,
+    "checks": {
+      "recommendation": true,
+      "landed cost": true
+    },
+    "expected": null,
+    "actual": null,
+    "expected_cost": "352500",
+    "actual_cost": "352500"
+  },
+  {
+    "name": "quantity mismatch",
+    "pass": true,
+    "checks": {
+      "recommendation": true,
+      "landed cost": true
+    },
+    "expected": "KY-912",
+    "actual": "KY-912",
+    "expected_cost": "344250",
+    "actual_cost": "344250"
+  },
+  {
+    "name": "unsupported lead time does not clear quote",
+    "pass": true,
+    "checks": {
+      "recommendation": true,
+      "landed cost": true
+    },
+    "expected": "KY-912",
+    "actual": "KY-912",
+    "expected_cost": "352500",
+    "actual_cost": "352500"
+  }
+]

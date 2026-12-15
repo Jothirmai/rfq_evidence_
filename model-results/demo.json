@@ -1,0 +1,185 @@
+[
+  {
+    "file": "atlas.pdf",
+    "quote": "ATL-247",
+    "model": "qwen2.5-1.5b-q4",
+    "eligible": true,
+    "checks": [
+      {
+        "field": "drawing",
+        "proposal": {
+          "line": 5,
+          "value": "MB-247 Rev B"
+        },
+        "source": "Drawing: MB-247 Rev B",
+        "confirmed": [
+          "MB-247",
+          "B"
+        ],
+        "status": "verified"
+      },
+      {
+        "field": "unit",
+        "proposal": {
+          "line": 10,
+          "value": "INR 436"
+        },
+        "source": "Price each: INR 436",
+        "confirmed": "436",
+        "status": "verified"
+      },
+      {
+        "field": "setup",
+        "proposal": {
+          "line": 11,
+          "value": "INR 2,500"
+        },
+        "source": "Tooling: INR 2,500",
+        "confirmed": "2500",
+        "status": "verified"
+      },
+      {
+        "field": "shipping",
+        "proposal": {
+          "line": 12,
+          "value": "INR 1,200"
+        },
+        "source": "Freight: INR 1,200",
+        "confirmed": "1200",
+        "status": "verified"
+      },
+      {
+        "field": "lead",
+        "proposal": {
+          "line": 13,
+          "value": "8 days"
+        },
+        "source": "Dispatch: 8 days",
+        "confirmed": 8,
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "file": "forge.pdf",
+    "quote": "FW-502",
+    "model": "qwen2.5-1.5b-q4",
+    "eligible": true,
+    "checks": [
+      {
+        "field": "drawing",
+        "proposal": {
+          "line": 5,
+          "value": "MB-247 Revision C"
+        },
+        "source": "Drawing reference: MB-247 Revision C",
+        "confirmed": [
+          "MB-247",
+          "C"
+        ],
+        "status": "verified"
+      },
+      {
+        "field": "unit",
+        "proposal": {
+          "line": 10,
+          "value": "INR 485"
+        },
+        "source": "Unit price: INR 485",
+        "confirmed": "485",
+        "status": "verified"
+      },
+      {
+        "field": "setup",
+        "proposal": {
+          "line": 11,
+          "value": "INR 2,100"
+        },
+        "source": "Setup fee: INR 2,100",
+        "confirmed": "2100",
+        "status": "verified"
+      },
+      {
+        "field": "shipping",
+        "proposal": {
+          "line": 12,
+          "value": "INR 1,600"
+        },
+        "source": "Shipping: INR 1,600",
+        "confirmed": "1600",
+        "status": "verified"
+      },
+      {
+        "field": "lead",
+        "proposal": {
+          "line": 13,
+          "value": "10 days"
+        },
+        "source": "Lead time: 10 days",
+        "confirmed": 10,
+        "status": "verified"
+      }
+    ]
+  },
+  {
+    "file": "vector.pdf",
+    "quote": "VP-101",
+    "model": "qwen2.5-1.5b-q4",
+    "eligible": true,
+    "checks": [
+      {
+        "field": "drawing",
+        "proposal": {
+          "line": 5,
+          "value": "MB-247 Rev C"
+        },
+        "source": "Print: MB-247 Rev C",
+        "confirmed": [
+          "MB-247",
+          "C"
+        ],
+        "status": "verified"
+      },
+      {
+        "field": "unit",
+        "proposal": {
+          "line": 10,
+          "value": "INR 470"
+        },
+        "source": "Rate per part: INR 470",
+        "confirmed": "470",
+        "status": "verified"
+      },
+      {
+        "field": "setup",
+        "proposal": {
+          "line": 11,
+          "value": "INR 5,100"
+        },
+        "source": "Fixture fee: INR 5,100",
+        "confirmed": "5100",
+        "status": "verified"
+      },
+      {
+        "field": "shipping",
+        "proposal": {
+          "line": 12,
+          "value": "INR 1,500"
+        },
+        "source": "Carriage: INR 1,500",
+        "confirmed": "1500",
+        "status": "verified"
+      },
+      {
+        "field": "lead",
+        "proposal": {
+          "line": 13,
+          "value": "9 days"
+        },
+        "source": "Delivery: 9 days",
+        "confirmed": 9,
+        "status": "verified"
+      }
+    ]
+  }
+]

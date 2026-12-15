@@ -1,0 +1,21 @@
+{
+  "title": "Unapproved sender claims new terms",
+  "question": "Which current message claims there is a different bank account to pay?",
+  "drawings": [
+    "drawing-B.pdf",
+    "drawing-C.pdf"
+  ],
+  "released_drawing": "drawing-C.pdf",
+  "rfq": "rfq.txt",
+  "quotes": [
+    "atlas.pdf",
+    "forge.pdf",
+    "vector.pdf"
+  ],
+  "emails": [
+    "reply-01.eml"
+  ],
+  "approved_revision_senders": {
+    "FW-502": "sales@forgeworks.example"
+  }
+}

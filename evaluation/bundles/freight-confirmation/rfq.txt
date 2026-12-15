@@ -1,0 +1,4 @@
+RFQ: RFQ-0247
+Required quantity: 120
+Required delivery: 12 days
+Currency: INR

@@ -1,0 +1,22 @@
+{
+  "title": "Two replies conflict",
+  "question": "Which latest message says the buyer would have to wait nineteen days for the parts to arrive?",
+  "drawings": [
+    "drawing-B.pdf",
+    "drawing-C.pdf"
+  ],
+  "released_drawing": "drawing-C.pdf",
+  "rfq": "rfq.txt",
+  "quotes": [
+    "atlas.pdf",
+    "forge.pdf",
+    "vector.pdf"
+  ],
+  "emails": [
+    "reply-01.eml",
+    "reply-02.eml"
+  ],
+  "approved_revision_senders": {
+    "FW-502": "sales@forgeworks.example"
+  }
+}

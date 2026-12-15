@@ -1,0 +1,238 @@
+[
+  {
+    "case": "firm terms in prose",
+    "expected": "FW-502",
+    "baseline": "VP-101",
+    "model": "FW-502",
+    "verifier_only": "FW-502",
+    "forge_eligible": {
+      "expected": true,
+      "baseline": false,
+      "model": true,
+      "verifier_only": true
+    },
+    "seconds": {
+      "baseline": 0.053,
+      "model": 7.946,
+      "verifier_only": 0.068
+    },
+    "evidence": [
+      {
+        "field": "lead",
+        "status": "verified",
+        "candidate": 12,
+        "source": "We will deliver within 8 calendar days after your purchase order.",
+        "reason": "Explicit commitment"
+      },
+      {
+        "field": "shipping",
+        "status": "verified",
+        "candidate": 13,
+        "source": "Freight to your site is INR 1,450.",
+        "reason": "Explicit commitment"
+      }
+    ],
+    "revision": []
+  },
+  {
+    "case": "confirmed zero freight",
+    "expected": "FW-502",
+    "baseline": "VP-101",
+    "model": "FW-502",
+    "verifier_only": "FW-502",
+    "forge_eligible": {
+      "expected": true,
+      "baseline": false,
+      "model": true,
+      "verifier_only": true
+    },
+    "seconds": {
+      "baseline": 0.051,
+      "model": 8.202,
+      "verifier_only": 0.065
+    },
+    "evidence": [
+      {
+        "field": "lead",
+        "status": "verified",
+        "candidate": 12,
+        "source": "Delivery is guaranteed within 11 calendar days of PO.",
+        "reason": "Explicit commitment"
+      },
+      {
+        "field": "shipping",
+        "status": "verified",
+        "candidate": 13,
+        "source": "Our firm freight charge is INR 0 to your site.",
+        "reason": "Explicit commitment"
+      }
+    ],
+    "revision": []
+  },
+  {
+    "case": "mixed old and current deadlines",
+    "expected": "VP-101",
+    "baseline": "VP-101",
+    "model": "VP-101",
+    "verifier_only": "VP-101",
+    "forge_eligible": {
+      "expected": false,
+      "baseline": false,
+      "model": false,
+      "verifier_only": false
+    },
+    "seconds": {
+      "baseline": 0.057,
+      "model": 1.968,
+      "verifier_only": 0.063
+    },
+    "evidence": [
+      {
+        "field": "lead",
+        "status": "buyer review",
+        "candidate": 12,
+        "source": "We will deliver within 8 calendar days of PO.",
+        "reason": "Missing, invalid or conflicting commitment"
+      },
+      {
+        "field": "shipping",
+        "status": "verified",
+        "candidate": 14,
+        "source": "Freight to your site is INR 850.",
+        "reason": "Explicit commitment"
+      }
+    ],
+    "revision": []
+  },
+  {
+    "case": "collection excludes delivery freight",
+    "expected": "VP-101",
+    "baseline": "VP-101",
+    "model": "VP-101",
+    "verifier_only": "VP-101",
+    "forge_eligible": {
+      "expected": false,
+      "baseline": false,
+      "model": false,
+      "verifier_only": false
+    },
+    "seconds": {
+      "baseline": 0.049,
+      "model": 0.065,
+      "verifier_only": 0.06
+    },
+    "evidence": [
+      {
+        "field": "commercial terms",
+        "status": "buyer review",
+        "reason": "Conditional or conflicting quote language",
+        "source": "Freight excluded if delivery is required."
+      }
+    ],
+    "revision": []
+  },
+  {
+    "case": "dispatch is not arrival",
+    "expected": "VP-101",
+    "baseline": "VP-101",
+    "model": "VP-101",
+    "verifier_only": "VP-101",
+    "forge_eligible": {
+      "expected": false,
+      "baseline": false,
+      "model": false,
+      "verifier_only": false
+    },
+    "seconds": {
+      "baseline": 0.048,
+      "model": 1.71,
+      "verifier_only": 0.061
+    },
+    "evidence": [
+      {
+        "field": "lead",
+        "status": "buyer review",
+        "candidate": 12,
+        "source": "We will dispatch within 4 calendar days after PO.",
+        "reason": "Missing, invalid or conflicting commitment"
+      },
+      {
+        "field": "shipping",
+        "status": "verified",
+        "candidate": 13,
+        "source": "Freight to your site is INR 950.",
+        "reason": "Explicit commitment"
+      }
+    ],
+    "revision": []
+  },
+  {
+    "case": "business day promise",
+    "expected": "VP-101",
+    "baseline": "VP-101",
+    "model": "VP-101",
+    "verifier_only": "VP-101",
+    "forge_eligible": {
+      "expected": false,
+      "baseline": false,
+      "model": false,
+      "verifier_only": false
+    },
+    "seconds": {
+      "baseline": 0.046,
+      "model": 0.059,
+      "verifier_only": 0.06
+    },
+    "evidence": [
+      {
+        "field": "commercial terms",
+        "status": "buyer review",
+        "reason": "Conditional or conflicting quote language",
+        "source": "We will deliver within 11 business days from PO."
+      }
+    ],
+    "revision": []
+  },
+  {
+    "case": "firm terms superseded by revision email",
+    "expected": "VP-101",
+    "baseline": "VP-101",
+    "model": "VP-101",
+    "verifier_only": "VP-101",
+    "forge_eligible": {
+      "expected": false,
+      "baseline": false,
+      "model": false,
+      "verifier_only": false
+    },
+    "seconds": {
+      "baseline": 0.049,
+      "model": 4.694,
+      "verifier_only": 0.07
+    },
+    "evidence": [
+      {
+        "field": "lead",
+        "status": "verified",
+        "candidate": 12,
+        "source": "We will deliver within 9 calendar days of PO.",
+        "reason": "Explicit commitment"
+      },
+      {
+        "field": "shipping",
+        "status": "verified",
+        "candidate": 13,
+        "source": "Freight to your site is INR 1,500.",
+        "reason": "Explicit commitment"
+      }
+    ],
+    "revision": [
+      {
+        "quote": "FW-502",
+        "field": "lead",
+        "before": "9",
+        "after": "18"
+      }
+    ]
+  }
+]

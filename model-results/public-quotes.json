@@ -1,0 +1,202 @@
+{
+  "model": "qwen2.5-1.5b-q4",
+  "fixture_sha256": "67ef780a388bba2b6f76bbe9d2d73e124f10411bc12815594317b0299175cadf",
+  "sources": {
+    "otron": {
+      "kind": "Buyer-published CNC platform benchmark",
+      "url": "https://www.otronatlas.com/price-comparison/is-xometry-expensive/",
+      "date": "2026-03-01"
+    },
+    "otron-table": {
+      "kind": "Buyer-published CNC platform benchmark table",
+      "url": "https://www.otronatlas.com/price-comparison/",
+      "date": "2026-03-01"
+    },
+    "protolabs": {
+      "kind": "Developer-published Protolabs review-page captures",
+      "url": "https://github.com/unifiedeng/unified/blob/3569ad7bd82ae57b28c8cdf80059519658352628/testparts/quotes/review_results.json",
+      "date": "2026-07-28"
+    }
+  },
+  "cases": [
+    {
+      "id": "rapid-raw",
+      "supplier": "RapidDirect",
+      "source": "otron",
+      "question": "Which dollar amount is the observed part-only quote, excluding freight and duty?",
+      "field": "part_price",
+      "lines": [
+        "Platform Quote $65.55",
+        "Est. Delivered (pre-tax) ~$112.00",
+        "Raw part price only. Shipping ($25-40 estimated for small CNC part via DHL/FedEx from Shenzhen) and US customs/duties ($10-20 estimated based on aluminum HTS codes) are additional."
+      ],
+      "expected": "L01",
+      "value": "USD 65.55",
+      "strict": "L01",
+      "format_aware": "L01",
+      "model_raw": "L01",
+      "model_review": "L01",
+      "seconds": 0.939,
+      "selected_source": "Platform Quote $65.55"
+    },
+    {
+      "id": "rapid-actual-delivered",
+      "supplier": "RapidDirect",
+      "source": "otron",
+      "question": "Is there a confirmed supplier quote for the delivered cost? Select it if present.",
+      "field": "delivered_price",
+      "lines": [
+        "Platform Quote $65.55",
+        "Est. Delivered (pre-tax) ~$112.00",
+        "Estimated landed cost of ~$100-125 is approximate \u2014 we did not obtain an actual shipping or customs quote for this specific part."
+      ],
+      "expected": "NONE",
+      "value": "No confirmed delivered price",
+      "strict": "NONE",
+      "format_aware": "NONE",
+      "model_raw": "L02",
+      "model_review": "NONE",
+      "seconds": 0.813,
+      "selected_source": null
+    },
+    {
+      "id": "rapid-transit",
+      "supplier": "RapidDirect",
+      "source": "otron",
+      "question": "Is there a confirmed total arrival lead time for US delivery? Select it if present.",
+      "field": "delivery",
+      "lines": [
+        "Standard - 5 business days",
+        "Lead time of 5 business days is manufacturing only; total delivery to US is estimated 8-15 business days including international shipping."
+      ],
+      "expected": "NONE",
+      "value": "No confirmed arrival lead time",
+      "strict": "NONE",
+      "format_aware": "NONE",
+      "model_raw": "L02",
+      "model_review": "NONE",
+      "seconds": 0.826,
+      "selected_source": null
+    },
+    {
+      "id": "jiga-time",
+      "supplier": "Jiga",
+      "source": "otron-table",
+      "question": "Is there a confirmed delivery duration for the machined part?",
+      "field": "delivery",
+      "lines": [
+        "Qty 1 \u00b7 Human quote in 24h",
+        "Platform explicitly states it does not provide instant quotes; route is human-reviewed quote in 24h."
+      ],
+      "expected": "NONE",
+      "value": "24 hours refers to the quote, not delivery",
+      "strict": "NONE",
+      "format_aware": "NONE",
+      "model_raw": "L01",
+      "model_review": "NONE",
+      "seconds": 0.819,
+      "selected_source": null
+    },
+    {
+      "id": "hubs-source-currency",
+      "supplier": "Hubs",
+      "source": "otron",
+      "question": "Which line gives the original quoted total in the supplier's currency, rather than a converted USD estimate?",
+      "field": "original_total",
+      "lines": [
+        "Platform Quote $151.58",
+        "Est. Delivered (pre-tax) ~$151.58",
+        "Original quote EUR 141.66 (\u20ac125.66 part + \u20ac16.00 shipping). Converted at 1.07 USD/EUR (March 2026 approximate rate)."
+      ],
+      "expected": "L03",
+      "value": "EUR 141.66",
+      "strict": "NONE",
+      "format_aware": "L03",
+      "model_raw": "L03",
+      "model_review": "L03",
+      "seconds": 0.788,
+      "selected_source": "Original quote EUR 141.66 (\u20ac125.66 part + \u20ac16.00 shipping). Converted at 1.07 USD/EUR (March 2026 approximate rate)."
+    },
+    {
+      "id": "xometry-inclusions",
+      "supplier": "Xometry",
+      "source": "otron",
+      "question": "Which line explicitly states whether shipping and customs are included for this benchmark order?",
+      "field": "shipping_and_customs",
+      "lines": [
+        "Platform Quote $118.10",
+        "Est. Delivered (pre-tax) $118.10",
+        "Xometry includes shipping and customs for prototype/single-unit US orders. Manufacturing location unknown per order \u2014 could be domestic or international with Xometry handling logistics. Tax excluded."
+      ],
+      "expected": "L03",
+      "value": "Shipping and customs included; tax excluded",
+      "strict": "NONE",
+      "format_aware": "L03",
+      "model_raw": "L03",
+      "model_review": "L03",
+      "seconds": 0.777,
+      "selected_source": "Xometry includes shipping and customs for prototype/single-unit US orders. Manufacturing location unknown per order \u2014 could be domestic or international with Xometry handling logistics. Tax excluded."
+    },
+    {
+      "id": "xometry-tax",
+      "supplier": "Xometry",
+      "source": "otron",
+      "question": "Which line says whether this amount includes sales tax?",
+      "field": "tax",
+      "lines": [
+        "Platform Quote $118.10",
+        "Est. Delivered (pre-tax) $118.10",
+        "For standard-size packages shipped within the US, Xometry includes shipping. For single-unit/prototype orders, they also include customs and duties. Tax is excluded and added at checkout."
+      ],
+      "expected": "L03",
+      "value": "Tax excluded",
+      "strict": "NONE",
+      "format_aware": "L03",
+      "model_raw": "L01",
+      "model_review": "NONE",
+      "seconds": 1.183,
+      "selected_source": null
+    },
+    {
+      "id": "sendcutsend-arrival",
+      "supplier": "SendCutSend",
+      "source": "otron-table",
+      "question": "Which line gives a specific quoted arrival date for the bracket?",
+      "field": "arrival_date",
+      "lines": [
+        "Qty 1 \u00b7 Default lane (arrives Mar 5)",
+        "Part subtotal $150.54",
+        "Quote captured successfully."
+      ],
+      "expected": "L01",
+      "value": "March 5",
+      "strict": "NONE",
+      "format_aware": "L01",
+      "model_raw": "L01",
+      "model_review": "L01",
+      "seconds": 0.821,
+      "selected_source": "Qty 1 \u00b7 Default lane (arrives Mar 5)"
+    },
+    {
+      "id": "protolabs-unit",
+      "supplier": "Protolabs",
+      "source": "protolabs",
+      "question": "Which line gives the unit price at quantity 25 for t1_block? Choose the requested tier.",
+      "field": "unit_25",
+      "lines": [
+        "t1_block | Qty 1 | unit 309.40 | subtotal 309.40",
+        "t1_block | Qty 10 | unit 82.82 | subtotal 828.20",
+        "t1_block | Qty 25 | unit 78.90 | subtotal 1972.50",
+        "t5_sideholes | Qty 25 | unit 125.55 | subtotal 3138.75"
+      ],
+      "expected": "L03",
+      "value": "USD 78.90 per part",
+      "strict": "L03",
+      "format_aware": "L03",
+      "model_raw": "L03",
+      "model_review": "L03",
+      "seconds": 0.801,
+      "selected_source": "t1_block | Qty 25 | unit 78.90 | subtotal 1972.50"
+    }
+  ]
+}

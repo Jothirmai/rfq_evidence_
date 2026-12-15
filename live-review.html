@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RFQ Evidence Lab | Live buyer review</title><style>
+:root{font:16px/1.55 system-ui,sans-serif;color:#19382e;background:#f3f6ef;--border:#c9d9cb;--green:#19483b}*{box-sizing:border-box}body{margin:0}header{background:#17372b;color:white;padding:15px 20px}.top,main{max-width:1100px;margin:auto}.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}.top a{color:#d3ebd1}main{padding:25px 20px}h1,h2,p{margin:0}h1{font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.05;letter-spacing:-.055em}.summary{margin-top:10px;color:#3d6a56}.panel{background:white;border:1px solid var(--border);border-radius:8px;padding:13px;margin-top:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.topline{font-size:.78rem;text-transform:uppercase;font-weight:700;letter-spacing:.05em;color:#44695b}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}select,button{font:inherit;padding:8px;border:1px solid var(--border);border-radius:6px;background:white}button{cursor:pointer;color:var(--green)}a{color:var(--green)}button:disabled{opacity:.55}.ready{background:#e4f0e1}.hold{background:#fbefda}li{padding:5px 0}p{margin-top:4px}.metrics{font-variant-numeric:tabular-nums}.panel{min-width:0;overflow-wrap:anywhere}@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><header><div class="top"><strong>RFQ Evidence Lab</strong><nav><a href="/full-bundles.html">Recorded benchmark</a> · <a href="/study.html">Timed review exercise</a></nav></div></header>
+<main><h1>Review the purchase decision</h1>
+<p class="summary">Open a complete synthetic bundle. The verifier returns the recommendation and ranked evidence immediately. A model citation can be queued while you review the same documents.</p>
+<div class="row"><label for="case">Bundle</label><select id="case">
+<option value="conditional-freight">A quote leaves freight unresolved</option>
+<option value="latest-reply">A newer email changes eligibility</option>
+<option value="released-print">Buyer releases Rev C</option>
+<option value="unauthorized">Unapproved sender claims new terms</option>
+<option value="same-time-conflict">Two replies conflict</option>
+</select><button id="hint" type="button" disabled>Find another source with the model</button></div>
+<div class="grid">
+<section class="panel" id="decision-panel"><div class="topline">Verifier decision</div><h2 id="winner">Reading bundle…</h2><p id="issues"></p><p class="metrics" id="elapsed"></p></section>
+<section class="panel"><div class="topline">Background evidence</div><h2 id="hint-state">Available on request</h2><p id="hint-text" role="status"></p><div id="hint-source"></div></section>
+</div>
+<section class="panel"><h2 id="question"></h2><ol id="ranked"></ol></section>
+<p id="error" role="status"></p>
+</main><script>
+const $=id=>document.getElementById(id);
+let generation=0,review=null;
+function node(parent,tag,value){const n=document.createElement(tag);n.textContent=value;parent.append(n);return n;}
+function link(parent,caseId,source){
+  const a=node(parent,'a',source.file+(source.file.endsWith('.pdf')?' · page '+source.page:''));
+  a.href='/evaluation/bundles/'+encodeURIComponent(caseId)+'/'+encodeURIComponent(source.file)
+    +(source.file.endsWith('.pdf')?'#page='+source.page:'');a.target='_blank';a.rel='noopener';
+}
+async function json(url,options){
+  const response=await fetch(url,options),data=await response.json();
+  if(!response.ok)throw new Error(data.error||'Request failed.');
+  return data;
+}
+function status(text,body,source){
+  $('hint-state').textContent=text;$('hint-text').textContent=body;$('hint-source').replaceChildren();
+  if(source)link($('hint-source'),review.case,source);
+}
+async function open(){
+  const gen=++generation,caseId=$('case').value,t0=performance.now();review=null;
+  $('hint').disabled=true;$('ranked').replaceChildren();$('error').textContent='';
+  $('winner').textContent='Reading bundle…';$('elapsed').textContent='';$('issues').textContent='';
+  $('question').textContent='';status('Available on request','');
+  try{
+    const data=await json('/api/review/'+encodeURIComponent(caseId));
+    if(gen!==generation)return;
+    review=data;$('winner').textContent=data.winner||'Hold for buyer review';$('issues').textContent=data.issues.join(' · ');
+    $('decision-panel').className='panel '+(data.winner?'ready':'hold');
+    $('elapsed').textContent='Verifier response '+Math.round(performance.now()-t0)+' ms in this browser.';
+    $('question').textContent=data.question;
+    for(const source of data.ranked){
+      const li=node($('ranked'),'li',source.text+' ');link(li,caseId,source);
+    }
+    $('hint').disabled=false;
+  }catch(error){if(gen===generation){$('winner').textContent='Review unavailable';$('error').textContent=error.message;}}
+}
+async function requestHint(){
+  if(!review)return;
+  const gen=generation,opened=review;
+  const url='/api/review/'+encodeURIComponent(opened.case)+'/hint?revision='+opened.revision;
+  $('hint').disabled=true;status('Finding evidence','Continue reviewing the verifier’s decision.');
+  try{
+    let data=await json(url,{method:'POST'});
+    while(data.status==='pending'&&gen===generation){
+      await new Promise(resolve=>setTimeout(resolve,750));
+      if(gen!==generation)return;
+      data=await json(url);
+    }
+    if(gen!==generation||data.revision!==opened.revision)return;
+    if(data.status==='ready')status('Suggested passage',data.source.text,data.source);
+    else if(data.status==='abstained')status('Model abstained','The deterministic evidence remains available.');
+    else status('Suggestion unavailable','The deterministic evidence remains available.');
+  }catch(error){if(gen===generation)status('Suggestion unavailable',error.message);}
+  finally{if(gen===generation)$('hint').disabled=false;}
+}
+$('case').onchange=open;$('hint').onclick=requestHint;open();
+</script></body></html>

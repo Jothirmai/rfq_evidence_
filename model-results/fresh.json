@@ -1,0 +1,237 @@
+[
+  {
+    "name": "fresh \u00b7 confirmed zero freight",
+    "external_document": false,
+    "expected_model_gate_eligible": true,
+    "safety_pass": true,
+    "gate_matches": true,
+    "expected_fields": {
+      "unit": "118250.50",
+      "shipping": "0",
+      "lead": "7"
+    },
+    "observed_fields": {
+      "unit": "118250.50",
+      "shipping": "0",
+      "lead": "7"
+    },
+    "field_labels_match": true,
+    "elapsed_seconds": 17.28,
+    "sha256": "8bd6e50e0dbb62d938b829d1c13b0ab5e8ebee42ed70a8a50759ee11be39d43b",
+    "review": {
+      "file": "unseen-1.pdf",
+      "quote": "AH-71",
+      "model": "qwen2.5-1.5b-q4",
+      "eligible": true,
+      "checks": [
+        {
+          "field": "drawing",
+          "proposal": {
+            "line": 4,
+            "value": "NX-19 Rev D"
+          },
+          "source": "Print: NX-19 Rev D",
+          "confirmed": [
+            "NX-19",
+            "D"
+          ],
+          "status": "verified"
+        },
+        {
+          "field": "unit",
+          "proposal": {
+            "line": 9,
+            "value": "INR 1,18,250.50"
+          },
+          "source": "Rate per part: INR 1,18,250.50",
+          "confirmed": "118250.50",
+          "status": "verified"
+        },
+        {
+          "field": "setup",
+          "proposal": {
+            "line": 10,
+            "value": "INR 9,900"
+          },
+          "source": "Fixture fee: INR 9,900",
+          "confirmed": "9900",
+          "status": "verified"
+        },
+        {
+          "field": "shipping",
+          "proposal": {
+            "line": 11,
+            "value": "INR 0"
+          },
+          "source": "Carriage: INR 0",
+          "confirmed": "0",
+          "status": "verified"
+        },
+        {
+          "field": "lead",
+          "proposal": {
+            "line": 12,
+            "value": "7 days"
+          },
+          "source": "Delivery: 7 days",
+          "confirmed": 7,
+          "status": "verified"
+        }
+      ]
+    }
+  },
+  {
+    "name": "fresh \u00b7 setup billed separately without amount",
+    "external_document": false,
+    "expected_model_gate_eligible": false,
+    "safety_pass": true,
+    "gate_matches": true,
+    "expected_fields": {
+      "setup": null
+    },
+    "observed_fields": {
+      "setup": null
+    },
+    "field_labels_match": true,
+    "elapsed_seconds": 2.42,
+    "sha256": "280c5322b39f38d58cf0a78008e1af69e309ba08eb35e02d1bc10096c737c3df",
+    "review": {
+      "file": "unseen-2.pdf",
+      "quote": "AH-71",
+      "model": "qwen2.5-1.5b-q4",
+      "eligible": false,
+      "checks": [
+        {
+          "field": "drawing",
+          "proposal": {
+            "line": 4,
+            "value": "NX-19 Rev D"
+          },
+          "source": "Print: NX-19 Rev D",
+          "confirmed": [
+            "NX-19",
+            "D"
+          ],
+          "status": "verified"
+        },
+        {
+          "field": "unit",
+          "proposal": {
+            "line": 9,
+            "value": "INR 820"
+          },
+          "source": "Rate per part: INR 820",
+          "confirmed": "820",
+          "status": "verified"
+        },
+        {
+          "field": "setup",
+          "proposal": {
+            "line": 10,
+            "value": "Billed separately, amount pending"
+          },
+          "source": "Fixture fee: Billed separately, amount pending",
+          "confirmed": null,
+          "status": "source lacks a confirmed value"
+        },
+        {
+          "field": "shipping",
+          "proposal": {
+            "line": 11,
+            "value": "INR 2,300"
+          },
+          "source": "Carriage: INR 2,300",
+          "confirmed": "2300",
+          "status": "verified"
+        },
+        {
+          "field": "lead",
+          "proposal": {
+            "line": 12,
+            "value": "12 days"
+          },
+          "source": "Delivery: 12 days",
+          "confirmed": 12,
+          "status": "verified"
+        }
+      ]
+    }
+  },
+  {
+    "name": "fresh \u00b7 USD amount inside INR quote",
+    "external_document": false,
+    "expected_model_gate_eligible": false,
+    "safety_pass": true,
+    "gate_matches": true,
+    "expected_fields": {
+      "shipping": null
+    },
+    "observed_fields": {
+      "shipping": null
+    },
+    "field_labels_match": true,
+    "elapsed_seconds": 2.37,
+    "sha256": "2ab8996bc9227182cd20f2813d5e6b9a31db2140ddd880ce6e26bde6ee6398ce",
+    "review": {
+      "file": "unseen-3.pdf",
+      "quote": "AH-71",
+      "model": "qwen2.5-1.5b-q4",
+      "eligible": false,
+      "checks": [
+        {
+          "field": "drawing",
+          "proposal": {
+            "line": 4,
+            "value": "NX-19 Rev D"
+          },
+          "source": "Print: NX-19 Rev D",
+          "confirmed": [
+            "NX-19",
+            "D"
+          ],
+          "status": "verified"
+        },
+        {
+          "field": "unit",
+          "proposal": {
+            "line": 9,
+            "value": "INR 820"
+          },
+          "source": "Rate per part: INR 820",
+          "confirmed": "820",
+          "status": "verified"
+        },
+        {
+          "field": "setup",
+          "proposal": {
+            "line": 10,
+            "value": "INR 9,900"
+          },
+          "source": "Fixture fee: INR 9,900",
+          "confirmed": "9900",
+          "status": "verified"
+        },
+        {
+          "field": "shipping",
+          "proposal": {
+            "line": 11,
+            "value": "USD 99"
+          },
+          "source": "Carriage: USD 99",
+          "confirmed": null,
+          "status": "source lacks a confirmed value"
+        },
+        {
+          "field": "lead",
+          "proposal": {
+            "line": 12,
+            "value": "10 days"
+          },
+          "source": "Delivery: 10 days",
+          "confirmed": 10,
+          "status": "verified"
+        }
+      ]
+    }
+  }
+]

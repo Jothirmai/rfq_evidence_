@@ -1,0 +1,19 @@
+{
+  "title": "The quote omits required traceability",
+  "question": "Which quote note explains why the buyer cannot trace this stock to a mill test report?",
+  "drawings": [
+    "drawing-B.pdf",
+    "drawing-C.pdf"
+  ],
+  "released_drawing": "drawing-C.pdf",
+  "rfq": "rfq.txt",
+  "quotes": [
+    "atlas.pdf",
+    "forge.pdf",
+    "vector.pdf"
+  ],
+  "emails": [],
+  "approved_revision_senders": {
+    "FW-502": "sales@forgeworks.example"
+  }
+}

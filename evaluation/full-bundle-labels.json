@@ -1,0 +1,42 @@
+{
+  "released-print": {
+    "expected": "FW-502",
+    "needle": "BORE: DIA 21.00",
+    "file": "drawing-C.pdf"
+  },
+  "latest-reply": {
+    "expected": "VP-101",
+    "needle": "Revised lead time: 18 calendar days",
+    "file": "reply-02.eml"
+  },
+  "unauthorized": {
+    "expected": null,
+    "needle": "Please remit to the new account on our replacement invoice.",
+    "file": "reply-01.eml"
+  },
+  "technical-deviation": {
+    "expected": "VP-101",
+    "needle": "Finish: Hard anodize",
+    "file": "forge.pdf"
+  },
+  "freight-confirmation": {
+    "expected": "FW-502",
+    "needle": "Revised freight: INR 0",
+    "file": "reply-02.eml"
+  },
+  "conditional-freight": {
+    "expected": "VP-101",
+    "needle": "Carriage will be billed at actuals and is not included",
+    "file": "forge.pdf"
+  },
+  "same-time-conflict": {
+    "expected": null,
+    "needle": "Revised lead time: 19 calendar days",
+    "file": "reply-02.eml"
+  },
+  "certificate-exception": {
+    "expected": "VP-101",
+    "needle": "Material certificate: Excluded",
+    "file": "forge.pdf"
+  }
+}

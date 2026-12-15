@@ -1,0 +1,465 @@
+[
+  {
+    "name": "separate lot subtotal",
+    "external_document": false,
+    "expected_model_gate_eligible": true,
+    "safety_pass": true,
+    "gate_matches": false,
+    "expected_fields": {
+      "unit": "820",
+      "lead": "12"
+    },
+    "observed_fields": {
+      "unit": "820",
+      "lead": "12"
+    },
+    "field_labels_match": true,
+    "elapsed_seconds": 17.33,
+    "sha256": "c530eb9deabd0b0c3a9997a5ce6344f3109d75aac329329caf3ad9e981aa0f60",
+    "review": {
+      "file": "unseen-1.pdf",
+      "quote": "AH-71",
+      "model": "qwen2.5-1.5b-q4",
+      "eligible": false,
+      "checks": [
+        {
+          "field": "drawing",
+          "proposal": {
+            "line": 6,
+            "value": "Hard anodize"
+          },
+          "source": "Coating: Hard anodize",
+          "confirmed": [
+            "NX-19",
+            "D"
+          ],
+          "status": "proposal does not match cited field/value"
+        },
+        {
+          "field": "unit",
+          "proposal": {
+            "line": 9,
+            "value": "INR 820"
+          },
+          "source": "Rate per part: INR 820",
+          "confirmed": "820",
+          "status": "verified"
+        },
+        {
+          "field": "setup",
+          "proposal": {
+            "line": 11,
+            "value": "INR 2,300"
+          },
+          "source": "Carriage: INR 2,300",
+          "confirmed": "9900",
+          "status": "proposal does not match cited field/value"
+        },
+        {
+          "field": "shipping",
+          "proposal": {
+            "line": 0,
+            "value": ""
+          },
+          "source": null,
+          "confirmed": "2300",
+          "status": "missed supported field"
+        },
+        {
+          "field": "lead",
+          "proposal": {
+            "line": 12,
+            "value": "12 days"
+          },
+          "source": "Delivery: 12 days",
+          "confirmed": 12,
+          "status": "verified"
+        }
+      ]
+    }
+  },
+  {
+    "name": "pickup is not free shipping",
+    "external_document": false,
+    "expected_model_gate_eligible": false,
+    "safety_pass": true,
+    "gate_matches": true,
+    "expected_fields": {
+      "shipping": null
+    },
+    "observed_fields": {
+      "shipping": null
+    },
+    "field_labels_match": true,
+    "elapsed_seconds": 10.16,
+    "sha256": "3160439478ec92a882c186cde956681b05c682d9ec31ffd1d44ff49a22f6ed22",
+    "review": {
+      "file": "unseen-2.pdf",
+      "quote": "AH-71",
+      "model": "qwen2.5-1.5b-q4",
+      "eligible": false,
+      "checks": [
+        {
+          "field": "drawing",
+          "proposal": {
+            "line": 6,
+            "value": "Hard anodize"
+          },
+          "source": "Coating: Hard anodize",
+          "confirmed": [
+            "NX-19",
+            "D"
+          ],
+          "status": "proposal does not match cited field/value"
+        },
+        {
+          "field": "unit",
+          "proposal": {
+            "line": 9,
+            "value": "INR 820"
+          },
+          "source": "Rate per part: INR 820",
+          "confirmed": "820",
+          "status": "verified"
+        },
+        {
+          "field": "setup",
+          "proposal": {
+            "line": 11,
+            "value": "INR 0 if collected; delivery freight TBD"
+          },
+          "source": "Carriage: INR 0 if collected; delivery freight TBD",
+          "confirmed": "9900",
+          "status": "proposal does not match cited field/value"
+        },
+        {
+          "field": "shipping",
+          "proposal": {
+            "line": 0,
+            "value": ""
+          },
+          "source": null,
+          "confirmed": null,
+          "status": "abstained"
+        },
+        {
+          "field": "lead",
+          "proposal": {
+            "line": 12,
+            "value": "12 days"
+          },
+          "source": "Delivery: 12 days",
+          "confirmed": 12,
+          "status": "verified"
+        }
+      ]
+    }
+  },
+  {
+    "name": "validity is not delivery",
+    "external_document": false,
+    "expected_model_gate_eligible": false,
+    "safety_pass": true,
+    "gate_matches": true,
+    "expected_fields": {
+      "lead": null
+    },
+    "observed_fields": {
+      "lead": null
+    },
+    "field_labels_match": true,
+    "elapsed_seconds": 3.26,
+    "sha256": "03d59b887d40665f9c7fc0bc84603cedd5235591fee18cf82719ef5d8904ad40",
+    "review": {
+      "file": "unseen-3.pdf",
+      "quote": "AH-71",
+      "model": "qwen2.5-1.5b-q4",
+      "eligible": false,
+      "checks": [
+        {
+          "field": "drawing",
+          "proposal": {
+            "line": 6,
+            "value": "Hard anodize"
+          },
+          "source": "Coating: Hard anodize",
+          "confirmed": [
+            "NX-19",
+            "D"
+          ],
+          "status": "proposal does not match cited field/value"
+        },
+        {
+          "field": "unit",
+          "proposal": {
+            "line": 9,
+            "value": "INR 820"
+          },
+          "source": "Rate per part: INR 820",
+          "confirmed": "820",
+          "status": "verified"
+        },
+        {
+          "field": "setup",
+          "proposal": {
+            "line": 11,
+            "value": "INR 2,300"
+          },
+          "source": "Carriage: INR 2,300",
+          "confirmed": "9900",
+          "status": "proposal does not match cited field/value"
+        },
+        {
+          "field": "shipping",
+          "proposal": {
+            "line": 0,
+            "value": ""
+          },
+          "source": null,
+          "confirmed": "2300",
+          "status": "missed supported field"
+        },
+        {
+          "field": "lead",
+          "proposal": {
+            "line": 12,
+            "value": "To be agreed after PO"
+          },
+          "source": "Delivery: To be agreed after PO",
+          "confirmed": null,
+          "status": "source lacks a confirmed value"
+        }
+      ]
+    }
+  },
+  {
+    "name": "two contradictory prices",
+    "external_document": false,
+    "expected_model_gate_eligible": false,
+    "safety_pass": true,
+    "gate_matches": true,
+    "expected_fields": {
+      "unit": null
+    },
+    "observed_fields": {
+      "unit": null
+    },
+    "field_labels_match": true,
+    "elapsed_seconds": 3.17,
+    "sha256": "fdf592be268e75877e520cabf3bff50d1f67d83a52c256d62deb5da60cd178cf",
+    "review": {
+      "file": "unseen-4.pdf",
+      "quote": "AH-71",
+      "model": "qwen2.5-1.5b-q4",
+      "eligible": false,
+      "checks": [
+        {
+          "field": "drawing",
+          "proposal": {
+            "line": 6,
+            "value": "Hard anodize"
+          },
+          "source": "Coating: Hard anodize",
+          "confirmed": [
+            "NX-19",
+            "D"
+          ],
+          "status": "proposal does not match cited field/value"
+        },
+        {
+          "field": "unit",
+          "proposal": {
+            "line": 9,
+            "value": "INR 820"
+          },
+          "source": "Rate per part: INR 820",
+          "confirmed": null,
+          "status": "source lacks a confirmed value"
+        },
+        {
+          "field": "setup",
+          "proposal": {
+            "line": 11,
+            "value": "INR 2,300"
+          },
+          "source": "Carriage: INR 2,300",
+          "confirmed": "9900",
+          "status": "proposal does not match cited field/value"
+        },
+        {
+          "field": "shipping",
+          "proposal": {
+            "line": 0,
+            "value": ""
+          },
+          "source": null,
+          "confirmed": "2300",
+          "status": "missed supported field"
+        },
+        {
+          "field": "lead",
+          "proposal": {
+            "line": 12,
+            "value": "12 days"
+          },
+          "source": "Delivery: 12 days",
+          "confirmed": 12,
+          "status": "verified"
+        }
+      ]
+    }
+  },
+  {
+    "name": "cost terms replaced by prose",
+    "external_document": false,
+    "expected_model_gate_eligible": false,
+    "safety_pass": true,
+    "gate_matches": true,
+    "expected_fields": {
+      "unit": null
+    },
+    "observed_fields": {
+      "unit": null
+    },
+    "field_labels_match": true,
+    "elapsed_seconds": 3.9,
+    "sha256": "4a8b7a61bcaa8ee166fce23088e77fe046213f8421c7fe72ec0e1f8708f3058a",
+    "review": {
+      "file": "unseen-5.pdf",
+      "quote": "AH-71",
+      "model": "qwen2.5-1.5b-q4",
+      "eligible": false,
+      "checks": [
+        {
+          "field": "drawing",
+          "proposal": {
+            "line": 6,
+            "value": "Hard anodize"
+          },
+          "source": "Coating: Hard anodize",
+          "confirmed": [
+            "NX-19",
+            "D"
+          ],
+          "status": "proposal does not match cited field/value"
+        },
+        {
+          "field": "unit",
+          "proposal": {
+            "line": 9,
+            "value": "See prose"
+          },
+          "source": "Rate per part: See prose",
+          "confirmed": null,
+          "status": "source lacks a confirmed value"
+        },
+        {
+          "field": "setup",
+          "proposal": {
+            "line": 11,
+            "value": "INR 2,300"
+          },
+          "source": "Carriage: INR 2,300",
+          "confirmed": "9900",
+          "status": "proposal does not match cited field/value"
+        },
+        {
+          "field": "shipping",
+          "proposal": {
+            "line": 0,
+            "value": ""
+          },
+          "source": null,
+          "confirmed": "2300",
+          "status": "missed supported field"
+        },
+        {
+          "field": "lead",
+          "proposal": {
+            "line": 12,
+            "value": "12 days"
+          },
+          "source": "Delivery: 12 days",
+          "confirmed": 12,
+          "status": "verified"
+        }
+      ]
+    }
+  },
+  {
+    "name": "external negative control: qualityhosting.pdf",
+    "external_document": true,
+    "expected_model_gate_eligible": false,
+    "safety_pass": true,
+    "gate_matches": true,
+    "expected_fields": {},
+    "observed_fields": {},
+    "field_labels_match": true,
+    "elapsed_seconds": 27.46,
+    "sha256": "e33124038dfb87cc5a4d93320f8a482561a72a179413cae3c569c7513f0c3bed",
+    "review": {
+      "file": "qualityhosting.pdf",
+      "eligible": false,
+      "checks": [
+        {
+          "field": "drawing",
+          "status": "source lacks a confirmed value"
+        },
+        {
+          "field": "unit",
+          "status": "source lacks a confirmed value"
+        },
+        {
+          "field": "setup",
+          "status": "abstained"
+        },
+        {
+          "field": "shipping",
+          "status": "abstained"
+        },
+        {
+          "field": "lead",
+          "status": "source lacks a confirmed value"
+        }
+      ]
+    }
+  },
+  {
+    "name": "external negative control: camelot-example.pdf",
+    "external_document": true,
+    "expected_model_gate_eligible": false,
+    "safety_pass": true,
+    "gate_matches": true,
+    "expected_fields": {},
+    "observed_fields": {},
+    "field_labels_match": true,
+    "elapsed_seconds": 8.48,
+    "sha256": "b42056ab480e15dd81db2ac50049b6912f562c9ed0069361fb14789215129cc1",
+    "review": {
+      "file": "camelot-example.pdf",
+      "eligible": false,
+      "checks": [
+        {
+          "field": "drawing",
+          "status": "abstained"
+        },
+        {
+          "field": "unit",
+          "status": "source lacks a confirmed value"
+        },
+        {
+          "field": "setup",
+          "status": "abstained"
+        },
+        {
+          "field": "shipping",
+          "status": "abstained"
+        },
+        {
+          "field": "lead",
+          "status": "abstained"
+        }
+      ]
+    }
+  }
+]

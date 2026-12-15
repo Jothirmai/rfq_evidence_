@@ -1,0 +1,22 @@
+[
+  {
+    "name": "INR 2,34,56,789.50",
+    "pass": true
+  },
+  {
+    "name": "INR 99,0,000",
+    "pass": true
+  },
+  {
+    "name": "INR 12,34,00",
+    "pass": true
+  },
+  {
+    "name": "INR 1,45,250",
+    "pass": true
+  },
+  {
+    "name": "USD 1,450.25",
+    "pass": true
+  }
+]
